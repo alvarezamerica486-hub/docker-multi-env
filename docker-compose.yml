@@ -1,0 +1,31 @@
+services:
+
+  api:
+    build: ./backend
+    ports:
+      - "${APP_PORT}:3000"
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      ENVIRONMENT: ${ENVIRONMENT}
+    depends_on:
+      - db
+    networks:
+      - red_app
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "${DB_PORT}:5432"
+    networks:
+      - red_app
+
+networks:
+  red_app:
